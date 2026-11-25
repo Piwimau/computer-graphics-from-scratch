@@ -8,6 +8,7 @@
 #include <vector>
 #include "cgfs/color.hpp"
 #include "cgfs/types.hpp"
+#include "cgfs/vec2.hpp"
 
 namespace cgfs {
 
@@ -39,7 +40,6 @@ struct Pixel {
 
     /** @brief The blue component. */
     u8 b;
-
 };
 
 /** @brief A film for accumulating frames. */
@@ -140,16 +140,15 @@ public:
     /**
      * @brief Adds a sample to this film.
      *
-     * @param[in] x      The x-coordinate of the sample.
-     * @param[in] y      The y-coordinate of the sample.
+     * @param[in] pos    The position of the sample.
      * @param[in] sample The sample to add.
      *
      * @warning The behavior is undefined if `x` or `y` is out of bounds.
      */
-    constexpr void add_sample(isize x, isize y, const Color& sample) noexcept {
-        assert((x >= 0) && (x < _width));
-        assert((y >= 0) && (y < _height));
-        _buffer[y * _width + x] += sample;
+    constexpr void add_sample(Vec2<isize> pos, const Color& sample) noexcept {
+        assert((pos.x >= 0) && (pos.x < _width));
+        assert((pos.y >= 0) && (pos.y < _height));
+        _buffer[pos.y * _width + pos.x] += sample;
     }
 
     /** @brief Marks the end of the current frame. */

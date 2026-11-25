@@ -670,8 +670,9 @@ CGFS_API void pathtrace(
                         .direction = (viewToWorld * direction).normalize(),
                         .maxDistance = INF<f32>
                     };
+                    Vec2<isize> pos = { .x = x, .y = y };
                     Color color = trace(scene, sceneInfo, media, ray, prng);
-                    film.add_sample(x, y, color);
+                    film.add_sample(pos, color);
                 }
             }
         );

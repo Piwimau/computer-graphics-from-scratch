@@ -13,7 +13,8 @@ namespace cgfs {
  *
  * @tparam T The type of the components.
  */
-template<std::floating_point T>
+template<typename T>
+requires std::integral<T> || std::floating_point<T>
 struct Vec2 {
 
     /** @brief The x-component. */
