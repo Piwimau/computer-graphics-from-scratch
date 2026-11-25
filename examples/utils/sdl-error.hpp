@@ -1,10 +1,10 @@
-#ifndef CGFS_SDL_ERROR_HPP
-#define CGFS_SDL_ERROR_HPP
+#ifndef CGFS_EXAMPLES_SDL_ERROR_HPP
+#define CGFS_EXAMPLES_SDL_ERROR_HPP
 
 #include <SDL3/SDL.h>
 #include <stdexcept>
 
-namespace cgfs {
+namespace cgfs::examples {
 
 /** @brief An error thrown when an SDL operation fails. */
 class SdlError : public std::runtime_error {

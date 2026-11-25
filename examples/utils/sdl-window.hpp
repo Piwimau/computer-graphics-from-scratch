@@ -1,5 +1,5 @@
-#ifndef CGFS_SDL_WINDOW_HPP
-#define CGFS_SDL_WINDOW_HPP
+#ifndef CGFS_EXAMPLES_SDL_WINDOW_HPP
+#define CGFS_EXAMPLES_SDL_WINDOW_HPP
 
 #include <SDL3/SDL.h>
 #include <cassert>
@@ -11,7 +11,7 @@
 #include "sdl-deleter.hpp"
 #include "sdl-error.hpp"
 
-namespace cgfs {
+namespace cgfs::examples {
 
 /** @brief A small wrapper around an SDL window. */
 class SdlWindow final {
@@ -91,7 +91,8 @@ public:
      * match the dimensions of this window.
      */
     void fill(const Film& film) {
-        int width, height;
+        int width;
+        int height;
         sdl_check(SDL_GetWindowSize(_window.get(), &width, &height));
         void* ptr;
         int pitch;

@@ -16,6 +16,8 @@ deps += cpp.find_library('m', required: false)
 deps += dependency('sdl3')
 deps += dependency('cgfs')
 
+incs = include_directories('.')
+
 foreach name, src : examples
-    executable(name, src, dependencies: deps)
+    executable(name, src, dependencies: deps, include_directories: incs)
 endforeach

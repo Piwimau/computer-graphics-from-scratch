@@ -8,6 +8,7 @@
 #include "sdl-window.hpp"
 
 using namespace cgfs;
+using namespace cgfs::examples;
 
 /** @brief The width of the window. */
 static constexpr isize WIDTH = 1280;
