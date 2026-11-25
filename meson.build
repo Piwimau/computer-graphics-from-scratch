@@ -50,7 +50,7 @@ endif
 deps += cpp.find_library('m', required: false)
 
 incs = include_directories('include')
-srcs = files('src/pathtracer.cpp')
+srcs = files('src/pathtracer.cpp', 'src/rasterizer.cpp')
 
 if get_option('default_library') == 'static'
     lib_cpp_args = ['-DCGFS_STATIC']

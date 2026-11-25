@@ -31,11 +31,13 @@ public:
     /**
      * @brief Constructs an SDL window with the specified properties.
      *
-     * @param[in] title  The title of the window.
-     * @param[in] width  The width of the window.
-     * @param[in] height The height of the window.
-     * @param[in] vsync  Whether to enable VSync.
-     * @param[in] flags  Optional window flags (see `SDL_CreateWindow()`).
+     * @param[in] title         The title of the window.
+     * @param[in] width         The width of the window.
+     * @param[in] height        The height of the window.
+     * @param[in] flags         Optional window flags (see
+     *                          `SDL_CreateWindow()`).
+     * @param[in] vsync         Whether to enable VSync.
+     * @param[in] relativeMouse Whether to enable relative mouse mode.
      *
      * @throws `SdlError` Thrown when an SDL operation fails.
      *
@@ -45,8 +47,9 @@ public:
         const std::string& title,
         int width,
         int height,
+        u64 flags = 0,
         bool vsync = true,
-        u64 flags = 0
+        bool relativeMouse = true
     ) {
         assert(width >= 0);
         assert(height >= 0);
@@ -70,7 +73,7 @@ public:
                 vsync ? 1 : SDL_RENDERER_VSYNC_DISABLED
             )
         );
-        sdl_check(SDL_SetWindowRelativeMouseMode(_window.get(), true));
+        sdl_check(SDL_SetWindowRelativeMouseMode(_window.get(), relativeMouse));
         SDL_Texture* texture = SDL_CreateTexture(
             _renderer.get(),
             SDL_PIXELFORMAT_RGB24,

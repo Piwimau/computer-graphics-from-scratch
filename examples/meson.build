@@ -1,5 +1,6 @@
 examples = {
     'basic-pathtracing': 'basic-pathtracing.cpp',
+    'lines': 'lines.cpp',
     'metalness-roughness': 'metalness-roughness.cpp',
     'transparency': 'transparency.cpp',
 }
@@ -16,7 +17,7 @@ deps += cpp.find_library('m', required: false)
 deps += dependency('sdl3')
 deps += dependency('cgfs')
 
-incs = include_directories('.')
+incs = include_directories('utils')
 
 foreach name, src : examples
     executable(name, src, dependencies: deps, include_directories: incs)
