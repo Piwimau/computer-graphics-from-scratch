@@ -150,8 +150,8 @@ static constexpr Color sky_radiance(
     Color radiance = Color::lerp(horizon, sky.zenith, t);
     if (
         includeSun
-            && sun.cosAngularRadius < 1.0F
-            && direction.dot(-sun.direction) >= sun.cosAngularRadius
+            && (sun.cosAngularRadius < 1.0F)
+            && (direction.dot(-sun.direction) >= sun.cosAngularRadius)
     ) {
         f32 solidAngle = 2.0F * PI<f32> * (1.0F - sun.cosAngularRadius);
         radiance += sky.sunLight.color()
@@ -391,7 +391,7 @@ static constexpr Color shade(
     const LightSample& sample
 ) noexcept {
     f32 cosTheta = hit.normal.dot(sample.direction);
-    if (cosTheta <= 0.0F || sample.radiance.max() <= 0.0F) {
+    if ((cosTheta <= 0.0F) || (sample.radiance.max() <= 0.0F)) {
         return Color::splat(0.0F);
     }
     f32 scale = cosTheta;
@@ -442,7 +442,7 @@ static constexpr Color direct_lighting(
         static_cast<isize>(prng.next_f32() * static_cast<f32>(totalLights)),
         totalLights - 1
     );
-    if (pick < lights || (scene.sky && pick == totalLights - 1)) {
+    if ((pick < lights) || (scene.sky && (pick == totalLights - 1))) {
         const Light& light = (pick < lights)
             ? scene.lights[pick]
             : scene.sky->sunLight;
@@ -575,7 +575,7 @@ static constexpr Color trace(
         Bounce bounce;
         Vec3<f32> view = -ray.direction;
         auto transparent = material.as_transparent();
-        if (transparent && prng.next_f32() < transparent->transparency) {
+        if (transparent && (prng.next_f32() < transparent->transparency)) {
             DielectricBsdf bsdf(
                 normal,
                 view,

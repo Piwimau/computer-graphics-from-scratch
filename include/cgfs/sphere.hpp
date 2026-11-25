@@ -71,10 +71,10 @@ struct Sphere {
                 .entering = entering
             };
         };
-        if (t0 > 0.0F && t0 < ray.maxDistance) {
+        if ((t0 > 0.0F) && (t0 < ray.maxDistance)) {
             return make_hit(t0);
         }
-        if (t1 > 0.0F && t1 < ray.maxDistance) {
+        if ((t1 > 0.0F) && (t1 < ray.maxDistance)) {
             return make_hit(t1);
         }
         return std::nullopt;
