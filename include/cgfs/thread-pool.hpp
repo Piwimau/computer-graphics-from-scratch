@@ -69,7 +69,7 @@ public:
      */
     explicit ThreadPool(
         isize numThreads =
-            std::max<isize>(1, std::thread::hardware_concurrency())
+            std::max<isize>(1, std::jthread::hardware_concurrency())
     ) {
         assert(numThreads > 0);
         auto worker = [this]() {

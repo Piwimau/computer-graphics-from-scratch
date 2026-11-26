@@ -1,19 +1,107 @@
-#ifndef CGFS_MICROFACET_BSDF_HPP
-#define CGFS_MICROFACET_BSDF_HPP
+#ifndef CGFS_BSDF_HPP
+#define CGFS_BSDF_HPP
 
 #include <algorithm>
 #include <cmath>
 #include <optional>
-#include "bounce.hpp"
-#include "cgfs/basis.hpp"
+#include <utility>
+#include "basis.hpp"
 #include "cgfs/color.hpp"
-#include "cgfs/prng.hpp"
-#include "cgfs/sampling.hpp"
 #include "cgfs/types.hpp"
 #include "cgfs/util.hpp"
 #include "cgfs/vec3.hpp"
+#include "prng.hpp"
+#include "sampling.hpp"
 
 namespace cgfs {
+
+/** @brief A continuation of a path at a surface. */
+struct Bounce {
+
+    /** @brief The outgoing direction. */
+    Vec3<f32> direction;
+
+    /** @brief The weight of the bounce. */
+    Color weight;
+
+    /**
+     * @brief The solid-angle PDF with which the direction was sampled, or
+     * `std::nullopt` for delta bounces (which cannot be MIS-weighted).
+     */
+    std::optional<f32> pdf;
+
+    /** @brief Whether the bounce was a transmission. */
+    bool transmitted;
+
+};
+
+/**
+ * @brief Returns the Fresnel reflectance of a dielectric interface and the
+ * cosine of the transmitted angle.
+ *
+ * @param[in] eta  The ratio of the indices of refraction (incident /
+ *                 transmitted).
+ * @param[in] cosI The cosine of the incident angle.
+ * @return The Fresnel reflectance and the cosine of the transmitted angle.
+ */
+constexpr std::pair<f32, f32> dielectric_fresnel(f32 eta, f32 cosI) noexcept {
+    f32 sinSquaredT = eta * eta * (1.0F - cosI * cosI);
+    if (sinSquaredT >= 1.0F) {
+        return { 1.0F, 0.0F };
+    }
+    f32 cosT = std::sqrt(1.0F - sinSquaredT);
+    f32 rs = (eta * cosI - cosT) / std::max(eta * cosI + cosT, 1.0E-12F);
+    f32 rp = (cosI - eta * cosT) / std::max(cosI + eta * cosT, 1.0E-12F);
+    return { 0.5F * (rs * rs + rp * rp), cosT };
+}
+
+/**
+ * @brief Returns the fraction of light that crosses a dielectric interface
+ * without being deflected, as seen by shadow rays.
+ *
+ * @param[in] normal The surface normal (normalized).
+ * @param[in] view   The direction towards the camera (normalized).
+ * @param[in] eta    The ratio of the indices of refraction (incident /
+ *                   transmitted).
+ * @return The fraction of light that crosses the interface.
+ */
+constexpr f32 dielectric_straight_transmittance(
+    const Vec3<f32>& normal,
+    const Vec3<f32>& view,
+    f32 eta
+) noexcept {
+    f32 cosI = std::clamp(normal.dot(view), 0.0F, 1.0F);
+    return 1.0F - dielectric_fresnel(std::min(eta, 1.0F / eta), cosI).first;
+}
+
+/**
+ * @brief Samples a reflection or a refraction at a dielectric interface.
+ *
+ * @param[in]      normal The surface normal (normalized).
+ * @param[in]      view   The direction towards the camera (normalized).
+ * @param[in]      eta    The ratio of the indices of refraction (incident /
+ *                        transmitted).
+ * @param[in, out] prng   A pseudorandom number generator.
+ * @return The sampled bounce.
+ */
+constexpr Bounce sample_dielectric(
+    const Vec3<f32>& normal,
+    const Vec3<f32>& view,
+    f32 eta,
+    Xoshiro128StarStar& prng
+) noexcept {
+    f32 cosI = std::clamp(normal.dot(view), 0.0F, 1.0F);
+    auto [reflectance, cosT] = dielectric_fresnel(eta, cosI);
+    bool reflect = prng.next_f32() < reflectance;
+    return {
+        .direction = reflect
+            ? view.reflect(normal)
+            : -view * eta + normal * (eta * cosI - cosT),
+        .weight = Color::splat(1.0F),
+        .pdf = std::nullopt,
+        .transmitted = !reflect
+    };
+}
 
 /** @brief A BSDF for a microfacet material. */
 class MicrofacetBsdf final {
@@ -227,14 +315,9 @@ public:
         f32 specularEnergy = _reflectance.max();
         f32 diffuseEnergy = _diffuse.max() * (1.0F - specularEnergy);
         f32 totalEnergy = diffuseEnergy + specularEnergy;
-        if (totalEnergy > 0.0F) {
-            _diffuseProbability = diffuseEnergy / totalEnergy;
-            _specularProbability = specularEnergy / totalEnergy;
-        }
-        else {
-            _diffuseProbability = 0.0F;
-            _specularProbability = 0.0F;
-        }
+        f32 inverseEnergy = (totalEnergy > 0.0F) ? 1.0F / totalEnergy : 0.0F;
+        _diffuseProbability = diffuseEnergy * inverseEnergy;
+        _specularProbability = specularEnergy * inverseEnergy;
     }
 
     /**

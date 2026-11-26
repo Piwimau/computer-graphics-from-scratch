@@ -15,7 +15,8 @@ namespace cgfs {
  *
  * @tparam T The type of the elements.
  */
-template<std::floating_point T>
+template<typename T>
+requires std::integral<T> || std::floating_point<T>
 class Mat3 final {
 public:
 
