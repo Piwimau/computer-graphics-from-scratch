@@ -1,11 +1,11 @@
-#ifndef CGFS_EXAMPLES_SDL_FPS_COUNTER_HPP
-#define CGFS_EXAMPLES_SDL_FPS_COUNTER_HPP
+#ifndef CGFS_DEMOS_SDL_FPS_COUNTER_HPP
+#define CGFS_DEMOS_SDL_FPS_COUNTER_HPP
 
 #include <SDL3/SDL.h>
 #include <optional>
 #include "cgfs/types.hpp"
 
-namespace cgfs::examples {
+namespace cgfs::demos {
 
 /** @brief A small helper for measuring the frame rate using SDL. */
 class SdlFpsCounter final {

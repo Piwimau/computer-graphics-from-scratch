@@ -87,6 +87,6 @@ pkg.generate(
     extra_cflags: dep_cpp_args,
 )
 
-if get_option('examples')
-    subdir('examples')
+if get_option('demos')
+    subdir('demos')
 endif

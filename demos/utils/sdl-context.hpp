@@ -1,10 +1,10 @@
-#ifndef CGFS_EXAMPLES_SDL_CONTEXT_HPP
-#define CGFS_EXAMPLES_SDL_CONTEXT_HPP
+#ifndef CGFS_DEMOS_SDL_CONTEXT_HPP
+#define CGFS_DEMOS_SDL_CONTEXT_HPP
 
 #include <SDL3/SDL.h>
 #include "sdl-error.hpp"
 
-namespace cgfs::examples {
+namespace cgfs::demos {
 
 /** @brief A small helper to manage an SDL context. */
 struct SdlContext {

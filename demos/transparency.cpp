@@ -8,7 +8,7 @@
 #include "sdl-window.hpp"
 
 using namespace cgfs;
-using namespace cgfs::examples;
+using namespace cgfs::demos;
 
 /** @brief The width of the window. */
 static constexpr isize WIDTH = 1280;
@@ -65,48 +65,48 @@ static constexpr Scene make_scene() {
                 .absorption({ 0.5F, 2.0F, 4.0F })
                 .build()
         },
-        .objects = {
-            Sphere {
+        .spheres = {
+            {
                 .center = { -0.8F, 0.5F, -10.0F },
                 .radius = 1.5F,
                 .materialIdx = 0
             },
-            Sphere {
+            {
                 .center = { 3.6F, 0.0F, -9.0F },
                 .radius = 1.0F,
                 .materialIdx = 1
             },
-            Sphere {
+            {
                 .center = { 0.0F, -501.0F, 0.0F },
                 .radius = 500.0F,
                 .materialIdx = 2
             },
-            Sphere {
+            {
                 .center = { 0.0F, 0.0F, -5.0F },
                 .radius = 1.0F,
                 .materialIdx = 3
             },
-            Sphere {
+            {
                 .center = { -2.4F, 0.0F, -5.0F },
                 .radius = 1.0F,
                 .materialIdx = 4
             },
-            Sphere {
+            {
                 .center = { 2.4F, 0.0F, -5.0F },
                 .radius = 1.0F,
                 .materialIdx = 3
             },
-            Sphere {
+            {
                 .center = { 2.4F, 0.0F, -5.0F },
                 .radius = 0.75F,
                 .materialIdx = 5
             },
-            Sphere {
+            {
                 .center = { -0.9F, -0.6F, -2.6F },
                 .radius = 0.4F,
                 .materialIdx = 6
             },
-            Sphere {
+            {
                 .center = { 1.0F, -0.6F, -2.6F },
                 .radius = 0.4F,
                 .materialIdx = 7

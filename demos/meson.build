@@ -1,6 +1,5 @@
-examples = {
+demos = {
     'basic-pathtracing': 'basic-pathtracing.cpp',
-    'lines': 'lines.cpp',
     'metalness-roughness': 'metalness-roughness.cpp',
     'transparency': 'transparency.cpp',
 }
@@ -19,6 +18,6 @@ deps += dependency('cgfs')
 
 incs = include_directories('utils')
 
-foreach name, src : examples
+foreach name, src : demos
     executable(name, src, dependencies: deps, include_directories: incs)
 endforeach

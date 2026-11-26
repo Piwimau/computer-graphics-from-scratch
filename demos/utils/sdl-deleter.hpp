@@ -1,9 +1,9 @@
-#ifndef CGFS_EXAMPLES_SDL_DELETER_HPP
-#define CGFS_EXAMPLES_SDL_DELETER_HPP
+#ifndef CGFS_DEMOS_SDL_DELETER_HPP
+#define CGFS_DEMOS_SDL_DELETER_HPP
 
 #include <SDL3/SDL.h>
 
-namespace cgfs::examples {
+namespace cgfs::demos {
 
 /** @brief A custom deleter for SDL resources. */
 struct SdlDeleter {

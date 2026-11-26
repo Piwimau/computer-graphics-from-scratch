@@ -8,7 +8,7 @@
 #include "sdl-window.hpp"
 
 using namespace cgfs;
-using namespace cgfs::examples;
+using namespace cgfs::demos;
 
 /** @brief The width of the window. */
 static constexpr isize WIDTH = 1280;
@@ -52,8 +52,8 @@ static constexpr Scene make_scene() {
                 .roughness(0.6F)
                 .build()
         },
-        .objects = {
-            Sphere {
+        .spheres = {
+            {
                 .center = { 0.0F, -FLOOR_RADIUS - SPHERE_RADIUS, 0.0F },
                 .radius = FLOOR_RADIUS,
                 .materialIdx = 0
@@ -76,8 +76,8 @@ static constexpr Scene make_scene() {
                     .roughness(roughness)
                     .build()
             );
-            scene.objects.push_back(
-                Sphere {
+            scene.spheres.push_back(
+                {
                     .center = Vec3<f32> {
                         .x = (static_cast<f32>(x) - (GRID_SIZE - 1) / 2.0F)
                             * GRID_SPACING,

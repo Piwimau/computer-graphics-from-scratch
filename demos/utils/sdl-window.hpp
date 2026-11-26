@@ -1,5 +1,5 @@
-#ifndef CGFS_EXAMPLES_SDL_WINDOW_HPP
-#define CGFS_EXAMPLES_SDL_WINDOW_HPP
+#ifndef CGFS_DEMOS_SDL_WINDOW_HPP
+#define CGFS_DEMOS_SDL_WINDOW_HPP
 
 #include <SDL3/SDL.h>
 #include <cassert>
@@ -11,7 +11,7 @@
 #include "sdl-deleter.hpp"
 #include "sdl-error.hpp"
 
-namespace cgfs::examples {
+namespace cgfs::demos {
 
 /** @brief A small wrapper around an SDL window. */
 class SdlWindow final {

@@ -8,7 +8,7 @@
 #include "sdl-window.hpp"
 
 using namespace cgfs;
-using namespace cgfs::examples;
+using namespace cgfs::demos;
 
 /** @brief The width of the window. */
 static constexpr isize WIDTH = 1280;
@@ -51,23 +51,23 @@ static constexpr Scene make_scene() {
                 .build(),
             Material::opaque().albedo({ 1.0F, 1.0F, 0.0F }).build()
         },
-        .objects = {
-            Sphere {
+        .spheres = {
+            {
                 .center = { -2.0F, 0.0F, -4.0F },
                 .radius = 1.0F,
                 .materialIdx = 0
             },
-            Sphere {
+            {
                 .center = { 0.0F, -1.0F, -3.0F },
                 .radius = 1.0F,
                 .materialIdx = 1
             },
-            Sphere {
+            {
                 .center = { 2.0F, 0.0F, -4.0F },
                 .radius = 1.0F,
                 .materialIdx = 2
             },
-            Sphere {
+            {
                 .center = { 0.0F, -251.0F, 0.0F },
                 .radius = 250.0F,
                 .materialIdx = 3

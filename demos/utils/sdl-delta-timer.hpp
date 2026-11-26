@@ -1,10 +1,10 @@
-#ifndef CGFS_EXAMPLES_SDL_DELTA_TIMER_HPP
-#define CGFS_EXAMPLES_SDL_DELTA_TIMER_HPP
+#ifndef CGFS_DEMOS_SDL_DELTA_TIMER_HPP
+#define CGFS_DEMOS_SDL_DELTA_TIMER_HPP
 
 #include <SDL3/SDL.h>
 #include "cgfs/types.hpp"
 
-namespace cgfs::examples {
+namespace cgfs::demos {
 
 /** @brief A small helper for measuring the delta time using SDL. */
 class SdlDeltaTimer final {
