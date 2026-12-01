@@ -99,8 +99,7 @@ public:
             for (isize i = 0; i < numThreads; i++) {
                 _threads.emplace_back(worker);
             }
-        }
-        catch (...) {
+        } catch (...) {
             shutdown();
             throw;
         }
